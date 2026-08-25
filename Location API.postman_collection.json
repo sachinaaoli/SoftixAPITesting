@@ -1,0 +1,149 @@
+{
+  "info": {
+    "_postman_id": "2d6cbe97-96ce-41cd-8cd5-56451777f401",
+    "name": "Location API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56502916",
+    "_collection_link": "https://go.postman.co/collection/56502916-2d6cbe97-96ce-41cd-8cd5-56451777f401?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET Location",
+      "item": [
+        {
+          "name": "Valid Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is JSON\", function () {\r",
+                  "    pm.response.to.be.json;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Success should be true\", function () {\r",
+                  "    const response = pm.response.json();\r",
+                  "    pm.expect(response.success).to.eql(true);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"has_location field exists\", function () {\r",
+                  "    const response = pm.response.json();\r",
+                  "    pm.expect(response).to.have.property(\"has_location\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"location field exists\", function () {\r",
+                  "    const response = pm.response.json();\r",
+                  "    pm.expect(response).to.have.property(\"location\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 2 seconds\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://pgstage.softix.shop/api/location/get",
+              "protocol": "https",
+              "host": [
+                "pgstage",
+                "softix",
+                "shop"
+              ],
+              "path": [
+                "api",
+                "location",
+                "get"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SET Location",
+      "item": [
+        {
+          "name": "Valid Location",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_token",
+                  "value": "RmDIUCPuOjJEZlOcu7OCifFTHvlkHZogeUpSP98X",
+                  "type": "text",
+                  "uuid": "fba90e45-84da-49d5-b5c4-4b94a8d52b20"
+                },
+                {
+                  "key": "latitude",
+                  "value": "27.72065991138468",
+                  "type": "text",
+                  "uuid": "b8de8b6f-f6c5-47d7-8eea-76639249f6b5"
+                },
+                {
+                  "key": "longitude",
+                  "value": "85.3272188130403",
+                  "type": "text",
+                  "uuid": "876a347c-f9b1-4f63-b1eb-105d590a0682"
+                },
+                {
+                  "key": "address",
+                  "value": "Nil Sarsaswati, Kathmandu-02, Kathmandu Metropolitan City, Kathmandu, Bagamati Province, 21255, Nepal",
+                  "type": "text",
+                  "uuid": "fe7c7f52-0c74-4f4b-bd67-f0acc3264d42"
+                },
+                {
+                  "key": "radius",
+                  "value": "25",
+                  "type": "text",
+                  "uuid": "e002671e-bc7b-48d4-ad4b-24fcd60ad80f"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://pgstage.softix.shop/api/location/set",
+              "protocol": "https",
+              "host": [
+                "pgstage",
+                "softix",
+                "shop"
+              ],
+              "path": [
+                "api",
+                "location",
+                "set"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
